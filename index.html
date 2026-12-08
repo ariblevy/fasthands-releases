@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastHands for Claude</title>
+<meta name="claude:search" content="Landing page for FastHands, a Windows add-on that makes Claude's computer use faster by reading the screen as text instead of screenshots. It shows a side-by-side video race of the same task done two ways, measured timings as race lanes, how it works, safety guards, and a download button. A product landing page with a red and white newspaper look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product launch page, confident and exact, like a newspaper's front-page story
+   IDEA a timed race report: two lanes, one task, the stopwatch decides
+   PICTURE the real side-by-side screen recording, with race lanes of measured times beneath it
+   COLOUR white ground, ink #121212, red #e3120b for FastHands, slate #2e6f8e for normal, pale #e3ecf0 panels
+   TYPE Source Serif 4 display + Inter text
+   LAYOUT laptop: title across the top, video full width beneath, lanes under it; phone: title, video, lanes, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--soft:light-dark(#4a5258,#a9b6bd);--red:light-dark(#e3120b,#ff4a3d);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#d5dde1,#2a3a43)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);max-width:18ch}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:18px}
+h3{font-size:21px;font-weight:600;margin:14px 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px max(5vw,16px);border-bottom:1px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:22px;text-decoration:none;margin-right:auto}
+.tab{width:14px;height:26px;background:var(--red)}
+nav a.l{text-decoration:none;color:var(--soft);font-weight:500}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border-radius:4px;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:3px}
+.ghost{background:none;color:var(--ink);border:1px solid var(--rule)}
+.hero{display:grid;gap:22px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 40px;align-items:end}
+.lede{font-size:18px;color:var(--soft);margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.small{font-size:13px;color:var(--soft)}
+.stage{background:#0e1418;border-radius:6px;overflow:hidden;position:relative}
+.stage video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1418}
+.lanes{display:grid;gap:10px;border-top:2px solid var(--ink);padding-top:14px}
+.lane{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 5.5em;gap:14px;align-items:center}
+.lane b{font-weight:600}
+.lane .sub{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.track{height:26px;background:var(--panel);position:relative}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--slate)}
+.fill.fh{background:var(--red)}
+.t{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.col{padding:4px 26px 4px 0;margin-right:26px;border-right:1px solid var(--rule)}
+.col:last-child{border:0;margin:0;padding-right:0}
+.col svg{width:100%;height:120px;display:block}
+.alt{background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.us td{font-weight:600}
+.guard{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.guard:last-child{border:0}
+.mark{width:2.4em;height:2.4em;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+.guard p{margin:0;color:var(--soft)}
+pre{background:var(--panel);padding:14px 16px;border-radius:4px;font-size:14px;overflow-x:auto}
+code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px}
+details p{margin:10px 0 0;color:var(--soft)}
+footer{border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer .small{margin:0}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}.col{border-right:0;border-bottom:1px solid var(--rule);margin:0;padding:0 0 18px}.col:last-child{border:0}}
+@media(max-width:600px){nav a.l{display:none}.lane{grid-template-columns:minmax(0,1fr) 4.5em}.lane .track{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:8px 4px}}
+@media(prefers-reduced-motion:no-preference){.fill{transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}}
+</style>
+</head>
+<body>
+<nav>
+<a class="logo" href="#top"><span class="tab"></span>FastHands</a>
+<a class="l" href="#how">How it works</a>
+<a class="l" href="#numbers">Numbers</a>
+<a class="l" href="#safety">Safety</a>
+<a class="l" href="#faq">FAQ</a>
+<a class="btn" href="https://github.com/ariblevy/fasthands-releases/releases/latest/download/FastHands-Setup.exe">Download for Windows</a>
+</nav>
+
+<header class="band" id="top">
+<div class="wrap hero">
+<div class="top">
+<h1>Claude uses your PC faster when it reads the screen instead of staring at it</h1>
+<div>
+<p class="lede">FastHands gives Claude your Windows apps as text: every button, menu and field, with what changed after each click. Fewer screenshots, fewer round trips, and no clicks in the wrong place.</p>
+<div class="cta">
+<a class="btn" href="https://github.com/ariblevy/fasthands-releases/releases/latest/download/FastHands-Setup.exe">Download for Windows</a>
+<span class="small">Free · Windows 10 and 11 · Claude Desktop and Claude Code</span>
+</div>
+</div>
+</div>
+<div class="stage"><video id="demo" src="fasthands-demo.mp4" controls muted playsinline preload="metadata" poster="poster.jpg"></video></div>
+<div class="lanes" id="lanes" aria-label="Measured time for the same task"></div>
+<p class="small" id="lanenote"></p>
+</div>
+</header>
+
+<section class="band alt" id="how">
+<div class="wrap">
+<h2>Three changes to how Claude works your computer</h2>
+<div class="cols">
+<div class="col">
+<svg viewBox="0 0 240 120" aria-hidden="true"><rect x="10" y="12" width="96" height="96" rx="4" fill="var(--bg)" stroke="var(--rule)"/><rect x="22" y="26" width="72" height="10" fill="var(--slate)"/><rect x="22" y="44" width="34" height="22" fill="var(--panel)"/><rect x="60" y="44" width="34" height="22" fill="var(--panel)"/><rect x="22" y="72" width="34" height="22" fill="var(--panel)"/><rect x="60" y="72" width="34" height="22" fill="var(--red)"/><path d="M114 60h20" stroke="var(--ink)" stroke-width="2"/><path d="M130 54l8 6-8 6" fill="none" stroke="var(--ink)" stroke-width="2"/><g font-family="ui-monospace,Consolas,monospace" font-size="11" fill="var(--ink)"><text x="146" y="34">e1 Text</text><text x="146" y="52">e2 Button</text><text x="146" y="70">e3 Button</text><text x="146" y="88" fill="var(--red)">e4 Button</text></g></svg>
+<h3>Reads the screen as text</h3>
+<p>Windows already knows every control in an app. FastHands hands Claude that list in a fraction of a second, so it clicks "Save" by name instead of guessing pixels from a picture.</p>
+</div>
+<div class="col">
+<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="var(--slate)"><rect x="10" y="20" width="26" height="26" rx="3"/><rect x="44" y="20" width="26" height="26" rx="3"/><rect x="78" y="20" width="26" height="26" rx="3"/><rect x="112" y="20" width="26" height="26" rx="3"/><rect x="146" y="20" width="26" height="26" rx="3"/><rect x="180" y="20" width="26" height="26" rx="3"/></g><rect x="10" y="74" width="196" height="26" rx="3" fill="var(--red)"/><text x="108" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">one call</text></svg>
+<h3>Many steps per call</h3>
+<p>Every trip back to Claude costs seconds. FastHands runs a whole sequence of clicks and typing in one go, waits for each screen to settle, and reports what changed, so Claude rarely needs to look again.</p>
+</div>
+<div class="col">
+<svg viewBox="0 0 240 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="var(--panel)" stroke-width="14"/><path d="M60 16a44 44 0 0 1 41 28" fill="none" stroke="var(--red)" stroke-width="14"/><g font-family="ui-monospace,Consolas,monospace" font-size="11" fill="var(--ink)"><text x="122" y="44">record</text><text x="122" y="64">replay</text><text x="122" y="84" fill="var(--red)">done</text></g></svg>
+<h3>Remembers routines</h3>
+<p>Do a task once while FastHands records. Next time Claude replays it in a second or two, finding each button again by name, so a moved window is no problem.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="numbers">
+<div class="wrap grid2">
+<div>
+<h2>Measured, not promised</h2>
+<p>Same PC, same Claude, same task, timed from the first action to the finished result. That includes Claude's own thinking between steps, which is what you actually wait for.</p>
+<p class="small">Normal computer use means Claude's built-in screenshot-and-click tools. Your times will vary with the app and the task.</p>
+</div>
+<div class="scroll">
+<table id="tbl">
+<thead><tr><th>Task</th><th>Way</th><th class="n">Time</th><th class="n">Trips to Claude</th><th class="n">Screenshots</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="safety">
+<div class="wrap grid2">
+<div>
+<h2>Faster is only useful if every click lands</h2>
+<p>A screenshot can be out of date by the time the click happens. FastHands checks before it acts, and refuses with a clear reason rather than clicking the wrong thing.</p>
+</div>
+<div>
+<div class="guard"><span class="mark">1</span><div><b>The button is found again just before the click</b><p>If it has moved, the click follows it. If it is gone, Claude is told to look again.</p></div></div>
+<div class="guard"><span class="mark">2</span><div><b>Covered targets are refused</b><p>If another window sits over the spot, nothing is clicked. A window behind others is brought forward first.</p></div></div>
+<div class="guard"><span class="mark">3</span><div><b>One window at a time</b><p>With two copies of an app open, Claude only ever sees and clicks the one it chose.</p></div></div>
+<div class="guard"><span class="mark">4</span><div><b>Stops at the first failed step</b><p>A batch never carries on blindly. Claude gets what ran, what didn't, and the screen as it is now.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="install">
+<div class="wrap grid2">
+<div>
+<h2>Install in a minute</h2>
+<p>Download FastHands-Setup.exe and double-click it. It adds itself to Claude Desktop and Claude Code. Quit Claude fully and open it again, then ask Claude to do something on your PC.</p>
+<div class="cta"><a class="btn" href="https://github.com/ariblevy/fasthands-releases/releases/latest/download/FastHands-Setup.exe">Download for Windows</a><a class="btn ghost" href="https://github.com/ariblevy/fasthands-releases/releases">All versions</a></div>
+</div>
+<div>
+<p>Try it with:</p>
+<pre><code>Open Calculator and work out 1234 × 56 + 789.</code></pre>
+<pre><code>Record a routine called export track, then export the current Ableton track as a WAV.</code></pre>
+<p class="small">No admin rights. Nothing runs unless Claude starts it. Remove it any time from Windows Settings › Apps.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="faq">
+<div class="wrap grid2">
+<h2>Questions</h2>
+<div>
+<details><summary>Windows says "Windows protected your PC"</summary><p>New downloads from small publishers get this warning. Click More info, then Run anyway.</p></details>
+<details><summary>Does it work with every app?</summary><p>It works best with standard Windows apps, Office, browsers and settings windows, which describe their buttons to Windows. Apps that draw their own interface, like some music software, show fewer controls; there FastHands falls back to small pictures of only the part that changed.</p></details>
+<details><summary>Does it send my screen anywhere?</summary><p>No. FastHands runs on your PC and only answers Claude. What Claude sees goes to Claude the same way it does without FastHands, just as short text instead of full screenshots.</p></details>
+<details><summary>How do updates work?</summary><p>FastHands checks for a new version every few hours while Claude runs it. Every update is digitally signed and anything unsigned is refused. The new version takes over the next time you restart Claude.</p></details>
+<details><summary>Mac?</summary><p>Windows only for now.</p></details>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<a class="logo" href="#top"><span class="tab"></span>FastHands</a>
+<p class="small">Not made by or affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
+<a class="small" href="https://github.com/ariblevy/fasthands-releases/releases">Releases and notes</a>
+</footer>
+
+<script>
+{
+const RUNS = [
+  {task: "Calculator: 1234 × 56 + 789", way: "Normal computer use", s: 16.6, trips: 4, shots: 2, fh: false},
+  {task: "Calculator: 1234 × 56 + 789", way: "FastHands", s: 4.5, trips: 1, shots: 0, fh: true},
+  {task: "Ableton: read the audio device in Settings", way: "Normal computer use", s: 13.1, trips: 5, shots: 3, fh: false},
+  {task: "Ableton: read the audio device in Settings", way: "FastHands", s: 9.4, trips: 4, shots: 0, fh: true},
+  {task: "Ableton: read the audio device in Settings", way: "FastHands replay", s: 3.9, trips: 1, shots: 0, fh: true}
+];
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hero = RUNS.filter(r => r.task === RUNS[0].task && r.s > 0);
+const max = Math.max(...hero.map(r => r.s));
+document.getElementById("lanes").innerHTML = hero.map(r =>
+  `<div class="lane"><b>${esc(r.way)}<span class="sub">${r.trips} trips to Claude · ${r.shots} screenshots</span></b>` +
+  `<div class="track"><div class="fill${r.fh ? " fh" : ""}" style="width:${(r.s / max * 100).toFixed(1)}%"></div></div>` +
+  `<span class="t">${r.s.toFixed(1)} s</span></div>`).join("");
+if (hero.length === 2) {
+  const x = hero[0].s / hero[1].s;
+  document.getElementById("lanenote").textContent = `${RUNS[0].task}, both by clicking the on-screen buttons. Same PC, same Claude, recorded the same morning: FastHands finished ${x.toFixed(1)}× sooner. The normal run lost a few seconds to one failed try while the desktop was in front, a common snag when working from screenshots.`;
+}
+document.querySelector("#tbl tbody").innerHTML = RUNS.filter(r => r.s > 0).map(r =>
+  `<tr class="${r.fh ? "us" : ""}"><td>${esc(r.task)}</td><td>${esc(r.way)}</td><td class="n">${r.s.toFixed(1)} s</td><td class="n">${r.trips}</td><td class="n">${r.shots}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
